@@ -1,0 +1,15 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+
+/* Dua path ini berada di luar auto-detect Tailwind 4 (vendor dan folder yang di-gitignore) */
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Warna merek CV. Buana Kosa dari Figma */
+    --color-primary: #1d72b8;
+    --color-accent: #d97706;
+    --color-navy: #08264b;
+}
