@@ -44,6 +44,25 @@ class GalleryTest extends TestCase
             ->assertSessionHasErrors(['title', 'image']);
     }
 
+    public function test_create_and_edit_pages_show_the_two_column_sections(): void
+    {
+        $this->withoutVite();
+        $admin = User::factory()->create();
+
+        $gallery = Gallery::create(['title' => 'Galeri Lama', 'image' => 'galleries/foto.jpg']);
+
+        $this->actingAs($admin)
+            ->get(route('admin.galleries.create'))
+            ->assertOk()
+            ->assertSee('Informasi Galeri')
+            ->assertSee('Simpan');
+
+        $this->actingAs($admin)
+            ->get(route('admin.galleries.edit', $gallery))
+            ->assertOk()
+            ->assertSee('Galeri Lama');
+    }
+
     public function test_admin_can_delete_gallery_and_its_image(): void
     {
         Storage::fake('public');

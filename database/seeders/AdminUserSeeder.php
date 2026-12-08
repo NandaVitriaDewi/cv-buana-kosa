@@ -10,9 +10,17 @@ class AdminUserSeeder extends Seeder
 {
     public function run(): void
     {
+        $account = config('admin.account');
+
+        if (blank($account['email']) || blank($account['password'])) {
+            $this->command?->error('Isi ADMIN_EMAIL dan ADMIN_PASSWORD di file .env terlebih dahulu.');
+
+            return;
+        }
+
         User::updateOrCreate(
-            ['email' => 'admin@example.com'],
-            ['name' => 'Admin', 'password' => Hash::make('password')],
+            ['email' => $account['email']],
+            ['name' => $account['name'], 'password' => Hash::make($account['password'])],
         );
     }
 }

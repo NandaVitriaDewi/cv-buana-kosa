@@ -1,15 +1,32 @@
+/* resources/css/app.css */
 @import 'tailwindcss';
 @plugin '@tailwindcss/forms';
 
-/* Dua path ini berada di luar auto-detect Tailwind 4 (vendor dan folder yang di-gitignore) */
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+
+@font-face {
+    font-family: 'Open Sans';
+    font-style: normal;
+    font-weight: 300 800;
+    font-display: swap;
+    src: url('/fonts/open-sans-latin-wght.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    [x-cloak] {
+    display: none !important;
+}
+    html {
+        scroll-padding-top: 5.5rem;
+    }
+}
 
 @theme {
     --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
-    /* Warna merek CV. Buana Kosa dari Figma */
-    --color-primary: #1d72b8;
-    --color-accent: #d97706;
-    --color-navy: #08264b;
+    /* Warna disesuaikan agar lebih tegas (lebih gelap untuk navy, lebih cerah untuk accent) */
+    --color-primary: #0a58ca; 
+    --color-accent: #f97316;  
+    --color-navy: #041226;    
+    --color-soft: #f9fafb;
+    --color-whatsapp: #22c55e;
 }

@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Helpers\UploadHelper;
 use App\Models\Gallery;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Throwable;
@@ -13,6 +14,16 @@ class GalleryService
     public function paginate(int $perPage = 10): LengthAwarePaginator
     {
         return Gallery::latest()->paginate($perPage);
+    }
+
+    public function latest(int $limit = 5): Collection
+    {
+        return Gallery::latest()->latest('id')->limit($limit)->get();
+    }
+
+    public function count(): int
+    {
+        return Gallery::count();
     }
 
     public function store(array $data, UploadedFile $image): Gallery
