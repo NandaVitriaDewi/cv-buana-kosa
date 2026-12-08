@@ -1,7 +1,7 @@
 {{-- resources/views/components/web/gallery-carousel.blade.php --}}
 @props(['galleries', 'autoplay' => true])
 
-<x-web.coverflow :count="$galleries->count()" :autoplay="$autoplay" tone="light">
+<x-web.coverflow :count="$galleries->count()" :autoplay="$autoplay" tone="light" layout="fan">
     @foreach ($galleries as $gallery)
         {{-- TAMBAHIN :size="'small'" DI SINI --}}
         <x-web.coverflow-card :index="$loop->index" :label="$gallery->title" :size="'small'">

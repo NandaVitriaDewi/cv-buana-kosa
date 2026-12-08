@@ -1,12 +1,14 @@
-{{-- Props: count (jumlah kartu, wajib), autoplay (bool, default true: geser otomatis tiap 5 detik, berhenti saat kursor di atasnya), tone (dark|light: warna penghitung sesuai latar). Slot: kartu <x-web.coverflow-card>. Geseran berputar tanpa ujung. --}}
-@props(['count', 'autoplay' => true, 'tone' => 'dark'])
+{{-- resources/views/components/web/coverflow.blade.php --}}
+@props(['count', 'autoplay' => true, 'tone' => 'dark', 'layout' => 'flat'])
 
-<div x-data="coverflow(@js($count), @js($autoplay))" x-cloak
+<div x-data="coverflow(@js($count), @js($autoplay), @js($layout))" x-cloak
      x-on:mouseenter="pause()" x-on:mouseleave="resume()"
      x-on:keydown.left.prevent="prev()" x-on:keydown.right.prevent="next()"
      x-on:touchstart.passive="touchStart($event)" x-on:touchend.passive="touchEnd($event)"
      tabindex="0" class="relative mx-auto max-w-[1320px] overflow-hidden outline-none">
-    <div class="grid py-8 lg:py-10">
+    
+    {{-- Tambahin pb-20 biar gak mentok ke bawah --}}
+    <div class="grid py-8 pb-24 lg:py-10 lg:pb-28"> 
         {{ $slot }}
     </div>
 

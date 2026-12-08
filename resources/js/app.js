@@ -38,10 +38,11 @@ Alpine.data('modal', (show = false, focusable = false) => ({
 }));
 
 
-Alpine.data('coverflow', (total, autoplay = false) => ({
+Alpine.data('coverflow', (total, autoplay = false, layout = 'flat') => ({
     total,
     active: 0,
     previous: 0,
+    layout,
     autoplay: autoplay && total > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     timer: null,
     touchX: 0,
@@ -91,7 +92,6 @@ Alpine.data('coverflow', (total, autoplay = false) => ({
         }
     },
 
-    
     positionAt(index, active) {
         const position = (index - active + this.total) % this.total;
 
@@ -102,24 +102,44 @@ Alpine.data('coverflow', (total, autoplay = false) => ({
         return this.positionAt(index, this.active);
     },
 
-    
     cardStyle(index) {
         const position = this.offset(index);
         const distance = Math.abs(position);
-        const scale = [1, 0.85, 0.7][Math.min(distance, 2)];
-        // Kartu yang berpindah lebih dari satu posisi (lompat dari ujung ke ujung) tidak dianimasikan
+
+        // 1. LOGIKA KHUSUS GALERI (EFEK KIPAS)
+        if (this.layout === 'fan') {
+            if (distance > 2) {
+                return { opacity: 0, 'z-index': 0, transform: 'scale(0.5) translateY(100px)' };
+            }
+
+            const rotate = position * 15;
+            const translateX = position * 60;
+            const translateY = distance * 15;
+            const scale = [1, 0.85, 0.7][distance] || 0.7;
+
+            return {
+                transform: `translateX(${translateX}%) translateY(${translateY}%) rotate(${rotate}deg) scale(${scale})`,
+                opacity: 1,
+                'z-index': 10 - distance,
+                'pointer-events': distance <= 1 ? 'auto' : 'none',
+                transition: 'transform 500ms cubic-bezier(0.25,1,0.5,1), opacity 500ms ease',
+            };
+        }
+
+        // 2. LOGIKA KHUSUS LAYANAN (TANPA BLUR, JARAK RENGGANG)
+        const scale = [1, 0.85, 0.7][Math.min(distance, 2)] || 0.5;
         const jumped = Math.abs(position - this.positionAt(index, this.previous)) > 1;
 
         return {
             transform: `translateX(${position * 84.5}%) scale(${scale})`,
             opacity: distance === 0 ? 1 : distance === 1 ? 0.55 : 0,
-            filter: distance === 1 ? 'blur(1.5px)' : 'none',
             'z-index': 10 - distance,
             'pointer-events': distance <= 1 ? 'auto' : 'none',
-            transition: jumped ? 'none' : 'transform 500ms ease, opacity 500ms ease, filter 500ms ease',
+            transition: jumped ? 'none' : 'transform 500ms ease, opacity 500ms ease',
         };
     },
 }));
+
 
 // Kotak unggah foto: klik "Telusuri" atau tarik-lepas file, dengan pratinjau.
 Alpine.data('fileUpload', (current = null) => ({
@@ -144,6 +164,7 @@ Alpine.data('fileUpload', (current = null) => ({
         }
     },
 }));
+
 
 Alpine.data('siteHeader', () => ({
     open: false,

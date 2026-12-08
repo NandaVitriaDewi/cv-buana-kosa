@@ -42,6 +42,7 @@ class InquiryTest extends TestCase
         $this->assertNotNull($inquiry->fresh()->read_at);
     }
     
+    
     public function test_detail_page_shows_the_message_the_sender_and_the_actions(): void
     {
         $this->withoutVite();
