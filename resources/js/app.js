@@ -106,7 +106,7 @@ Alpine.data('coverflow', (total, autoplay = false, layout = 'flat') => ({
         const position = this.offset(index);
         const distance = Math.abs(position);
 
-        // 1. LOGIKA KHUSUS GALERI (EFEK KIPAS)
+        // 1. LOGIKA KHUSUS GALERI
         if (this.layout === 'fan') {
             if (distance > 2) {
                 return { opacity: 0, 'z-index': 0, transform: 'scale(0.5) translateY(100px)' };
@@ -126,7 +126,7 @@ Alpine.data('coverflow', (total, autoplay = false, layout = 'flat') => ({
             };
         }
 
-        // 2. LOGIKA KHUSUS LAYANAN (TANPA BLUR, JARAK RENGGANG)
+        // 2. LOGIKA KHUSUS LAYANAN 
         const scale = [1, 0.85, 0.7][Math.min(distance, 2)] || 0.5;
         const jumped = Math.abs(position - this.positionAt(index, this.previous)) > 1;
 

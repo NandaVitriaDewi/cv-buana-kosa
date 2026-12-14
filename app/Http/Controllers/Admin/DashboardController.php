@@ -27,7 +27,9 @@ class DashboardController extends Controller
             'sectorCount' => $this->sectorService->count(),
             'activeSectorCount' => $this->sectorService->countActive(),
             'unreadInquiryCount' => $this->inquiryService->countUnread(),
-            'recentInquiries' => $this->inquiryService->latest(7),
+            'recentInquiries' => $this->inquiryService->latest(
+        config('admin.dashboard_recent_inquiries_limit', 15)
+            ),
             'activities' => $this->activityLogService->latest(10),
             'activityTotal' => $this->activityLogService->count(),
         ]);

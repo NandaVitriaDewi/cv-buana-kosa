@@ -40,4 +40,5 @@ return [
     ],
 
     'log_retention_days' => 1,
+    'dashboard_recent_inquiries_limit' => 10,
 ];

@@ -23,10 +23,33 @@
 @theme {
     --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
-    /* Warna disesuaikan agar lebih tegas (lebih gelap untuk navy, lebih cerah untuk accent) */
     --color-primary: #0a58ca; 
     --color-accent: #f97316;  
     --color-navy: #041226;    
     --color-soft: #f9fafb;
     --color-whatsapp: #22c55e;
+}
+
+::-webkit-scrollbar {
+    width: 6px; 
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent; 
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2); 
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.4); 
+}
+
+/* Buat Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
 }

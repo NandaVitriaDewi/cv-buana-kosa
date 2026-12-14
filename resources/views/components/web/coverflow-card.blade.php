@@ -8,7 +8,6 @@
         : 'w-[260px] sm:w-[400px] lg:w-[520px]';
 @endphp
 
-{{-- IKI UDAH GUE BERSIHIN TOTAL DARI CLASS GROUP/HOVER --}}
 <article class="relative col-start-1 row-start-1 {{ $widthClass }} justify-self-center transition-all duration-500 ease-out"
          :style="cardStyle({{ $index }})"
          :aria-hidden="offset({{ $index }}) !== 0 ? 'true' : 'false'">

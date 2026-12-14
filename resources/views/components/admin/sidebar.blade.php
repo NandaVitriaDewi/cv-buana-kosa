@@ -1,5 +1,4 @@
 {{-- resources/views/components/admin/sidebar.blade.php --}}
-{{-- Props: menu (default dari config/admin.php), badges (angka di samping menu, dikirim View Composer di AppServiceProvider). Butuh scope Alpine "sidebarOpen" dari layout. Menu tanpa route tampil nonaktif ("Segera"). --}}
 @props(['menu' => config('admin.menu'), 'badges' => []])
 
 {{-- Overlay Mobile (Gelap di belakang sidebar) --}}
@@ -8,7 +7,7 @@
 
 {{-- Sidebar Utama: Navy Gelap --}}
 <aside x-cloak :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
-       class="fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-e border-navy/50 bg-navy text-white transition-transform duration-200 lg:translate-x-0 shadow-2xl">
+       class="fixed inset-y-0 left-0 z-50 flex w-[320px] flex-col border-e border-navy/50 bg-navy text-white transition-transform duration-200 lg:translate-x-0 shadow-2xl">
     
     {{-- Header Logo --}}
     <div class="flex h-16 shrink-0 items-center justify-between border-b border-white/10 px-6">
@@ -27,7 +26,7 @@
     </div>
 
     {{-- List Menu --}}
-    <nav class="flex-1 space-y-6 overflow-y-auto px-4 py-6">
+    <nav class="flex-1 space-y-6 overflow-y-auto px-5 py-6">
         @foreach ($menu as $group)
             <div x-data="{ open: true }">
                 @isset($group['label'])
@@ -52,7 +51,6 @@
                                     
                                     {{ $item['label'] }}
 
-                                    {{-- Badge Notifikasi --}}
                                     @if (($badges[$item['badge'] ?? ''] ?? 0) > 0)
                                         <span class="ms-auto rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold text-white shadow-sm">
                                             {{ $badges[$item['badge']] }}
@@ -60,7 +58,6 @@
                                     @endif
                                 </a>
                             @else
-                                {{-- Menu Nonaktif --}}
                                 <span class="flex cursor-not-allowed items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-500" title="Segera tersedia">
                                     <x-ui.icon :name="$item['icon']" class="size-5 text-gray-600" />
                                     {{ $item['label'] }}
