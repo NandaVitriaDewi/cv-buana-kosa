@@ -28,6 +28,11 @@ class InquiryService
         return Inquiry::unread()->count();
     }
 
+    public function count(): int
+    {
+        return Inquiry::count();
+    }
+
     public function markAsRead(Inquiry $inquiry): void
     {
         if ($inquiry->read_at === null) {

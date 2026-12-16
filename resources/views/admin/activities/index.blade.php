@@ -1,18 +1,21 @@
 <x-app-layout>
     <x-admin.page-header title="Riwayat Aktivitas">
-        <div class="flex items-center gap-3">
-            {{-- Tombol Bersihkan Log Lama --}}
-            <form action="{{ route('admin.activities.purge') }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus semua log yang lebih dari {{ $retentionDays }} hari? Aksi ini tidak dapat dibatalkan.');">
-                @csrf
-                @method('DELETE')
-                <x-ui.button type="submit" variant="danger">
-                    Bersihkan Log Lama
-                </x-ui.button>
-            </form>
+    <div class="flex items-center gap-3">
+        <x-ui.button
+            type="button"
+            variant="danger"
+            x-data
+            x-on:click="$dispatch('open-confirm-delete', {
+                url: '{{ route('admin.activities.purge') }}',
+                title: 'Bersihkan Log Lama',
+                message: 'Yakin ingin menghapus semua log lama? Aksi ini tidak dapat dibatalkan.'
+            })">
+            Bersihkan Log Lama
+        </x-ui.button>
 
-            <x-ui.button :href="route('dashboard')" variant="secondary">Kembali</x-ui.button>
-        </div>
-    </x-admin.page-header>
+        <x-ui.button :href="route('dashboard')" variant="secondary">Kembali</x-ui.button>
+    </div>
+</x-admin.page-header>
 
     <p class="mb-6 max-w-2xl text-sm text-gray-600">
         Catatan masuk, keluar, dan perubahan konten oleh admin. Log yang lebih tua dari {{ $retentionDays }} hari dapat dibersihkan secara manual untuk menjaga performa database.

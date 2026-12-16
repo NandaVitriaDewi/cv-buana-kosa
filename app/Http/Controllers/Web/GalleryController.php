@@ -18,7 +18,7 @@ class GalleryController extends Controller
     {
         return view('web.galleries.index', [
             ...$this->settingService->content('gallery'), // $hero, $intro, $cta
-            'galleries' => $this->galleryService->paginate(9),
+            'galleries' => $this->galleryService->all(),
         ]);
     }
 }

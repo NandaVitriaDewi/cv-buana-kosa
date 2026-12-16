@@ -1,48 +1,34 @@
 <x-guest-layout>
-    <form method="POST" action="{{ route('login') }}" class="space-y-6">
+    <form method="POST" action="{{ route('login') }}" class="space-y-5">
         @csrf
 
-        <!-- Email Address -->
+        <!-- Email -->
         <div>
-            <x-ui.input 
-                id="email" 
-                name="email" 
-                type="email" 
-                label="Alamat Email" 
-                placeholder="admin@buanakosa.com"
-                :value="old('email')" 
-                required 
-                autofocus 
-                autocomplete="username" 
-            />
+            <label for="email" class="block text-sm font-medium text-white mb-1 drop-shadow">Alamat Email</label>
+            <input type="email" id="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username"
+                   placeholder="admin@buanakosa.com"
+                   class="block w-full rounded-lg border-0 bg-white/95 px-4 py-2.5 text-sm text-gray-900 shadow-sm focus:ring-2 focus:ring-accent focus:outline-none">
+            @error('email')<p class="mt-1 text-sm text-red-400">{{ $message }}</p>@enderror
         </div>
 
         <!-- Password -->
         <div>
-            <x-ui.input 
-                id="password" 
-                name="password" 
-                type="password" 
-                label="Password" 
-                placeholder="••••••••"
-                required 
-                autocomplete="current-password" 
-            />
+            <label for="password" class="block text-sm font-medium text-white mb-1 drop-shadow">Password</label>
+            <input type="password" id="password" name="password" required autocomplete="current-password"
+                   placeholder="••••••••"
+                   class="block w-full rounded-lg border-0 bg-white/95 px-4 py-2.5 text-sm text-gray-900 shadow-sm focus:ring-2 focus:ring-accent focus:outline-none">
+            @error('password')<p class="mt-1 text-sm text-red-400">{{ $message }}</p>@enderror
         </div>
 
         <!-- Remember Me -->
-        <div class="flex items-center justify-between mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-primary shadow-sm focus:ring-primary" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Ingat saya') }}</span>
-            </label>
+        <div class="flex items-center">
+            <input id="remember_me" type="checkbox" name="remember" class="rounded border-white/50 bg-white/20 text-accent focus:ring-accent">
+            <label for="remember_me" class="ms-2 text-sm text-white drop-shadow">Ingat saya</label>
         </div>
 
         <!-- Tombol Masuk -->
-        <div class="pt-4">
-            <x-ui.button type="submit" variant="navy" class="w-full justify-center py-3 text-base shadow-lg hover:-translate-y-0.5 transition-transform">
-                {{ __('Masuk ke Dashboard') }}
-            </x-ui.button>
-        </div>
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 font-semibold transition-all duration-200 rounded-lg px-4 py-2.5 text-sm bg-accent text-white shadow-md hover:bg-accent/90 hover:shadow-lg hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+            Masuk Sekarang
+        </button>
     </form>
 </x-guest-layout>

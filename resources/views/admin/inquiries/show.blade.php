@@ -1,13 +1,11 @@
 <x-app-layout>
-    <x-admin.page-header title="Detail Pesan">
-        <x-ui.button :href="route('admin.inquiries.index')" variant="secondary">Kembali</x-ui.button>
-    </x-admin.page-header>
+    <x-admin.page-header title="Detail Pesan" />
 
-    <div class="grid items-start gap-6 lg:grid-cols-3">
+    <div class="grid items-stretch gap-6 lg:grid-cols-3">
         
-        {{-- KOLOM KIRI (Pesan) --}}
+        {{-- KOLOM KIRI (2/3): Pesan --}}
         <div class="lg:col-span-2">
-            <x-admin.form-card title="Pesan" icon="envelope">
+            <x-admin.form-card title="Pesan" icon="envelope" class="h-full">
                 <div>
                     <p class="text-xs font-semibold uppercase text-gray-500">Sektor / Subjek Kebutuhan</p>
                     <h2 class="mt-1 text-2xl font-bold text-navy">{{ $inquiry->subject }}</h2>
@@ -19,24 +17,12 @@
                         {{ $inquiry->message }}
                     </div>
                 </div>
-
-                {{-- Tombol Tindakan ditaruh di kiri bawah, di bawah pesan --}}
-                <div class="flex flex-wrap items-center gap-3 mt-6">
-                    <x-ui.button variant="accent" :href="'https://wa.me/'.$inquiry->whatsapp_number" target="_blank" rel="noopener">
-                        Balas via WhatsApp
-                    </x-ui.button>
-                    
-                    <x-ui.confirm-delete
-                        :action="route('admin.inquiries.destroy', $inquiry)"
-                        title="Hapus pesan ini?"
-                        message="Pesan akan dihapus permanen." />
-                </div>
             </x-admin.form-card>
         </div>
 
-        {{-- KOLOM KANAN (Pengirim) --}}
+        {{-- KOLOM KANAN (1/3): Pengirim --}}
         <div class="lg:col-span-1">
-            <x-admin.form-card title="Pengirim" icon="information-circle">
+            <x-admin.form-card title="Pengirim" icon="information-circle" class="h-full">
                 <div class="flex items-center gap-4">
                     <span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-navy text-lg font-bold text-white">
                         {{ mb_strtoupper(mb_substr($inquiry->name, 0, 1)) }}
@@ -63,6 +49,22 @@
                 </ul>
             </x-admin.form-card>
         </div>
+    </div>
 
+    {{-- Tombol Aksi di Bawah Grid --}}
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+        {{-- TOMBOL KEMBALI DI KIRI --}}
+        <x-ui.button :href="route('admin.inquiries.index')" variant="secondary">
+            Kembali
+        </x-ui.button>
+
+        <x-ui.button variant="accent" :href="'https://wa.me/'.$inquiry->whatsapp_number" target="_blank" rel="noopener">
+            Balas via WhatsApp
+        </x-ui.button>
+        
+        <x-ui.confirm-delete
+            :action="route('admin.inquiries.destroy', $inquiry)"
+            title="Hapus pesan ini?"
+            message="Pesan akan dihapus permanen." />
     </div>
 </x-app-layout>

@@ -1,4 +1,4 @@
-{{-- Props: name (wajib), show (bool, default false), maxWidth (sm|md|lg|xl|2xl). Tambahkan atribut focusable untuk fokus otomatis. Buka/tutup lewat $dispatch('open-modal', 'nama') dan $dispatch('close'). --}}
+{{-- resources/views/components/ui/modal.blade.php --}}
 @props(['name', 'show' => false, 'maxWidth' => '2xl'])
 
 @php
@@ -12,16 +12,13 @@
 @endphp
 
 <div
-    x-data="modal(@js($show), @js($attributes->has('focusable')))"
-    x-on:open-modal.window="$event.detail == '{{ $name }}' ? show = true : null"
-    x-on:close-modal.window="$event.detail == '{{ $name }}' ? show = false : null"
-    x-on:close.stop="show = false"
+    x-data="{ show: @js($show) }"
+    x-on:open-modal.window="if ($event.detail === '{{ $name }}') show = true"
+    x-on:close-modal.window="if ($event.detail === '{{ $name }}') show = false"
     x-on:keydown.escape.window="show = false"
-    x-on:keydown.tab.prevent="$event.shiftKey || focusNext()"
-    x-on:keydown.shift.tab.prevent="focusPrev()"
     x-show="show"
     class="fixed inset-0 z-50 overflow-y-auto px-4 py-6 sm:px-0"
-    style="display: {{ $show ? 'block' : 'none' }};"
+    style="display: none;"
 >
     <div
         x-show="show"

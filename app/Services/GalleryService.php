@@ -26,6 +26,12 @@ class GalleryService
         return Gallery::count();
     }
 
+
+    public function all(): Collection
+    {
+        return Gallery::latest()->latest('id')->get();
+    }
+
     public function store(array $data, UploadedFile $image): Gallery
     {
         $path = UploadHelper::store($image, 'galleries');
@@ -33,7 +39,7 @@ class GalleryService
         try {
             return Gallery::create([...$data, 'image' => $path]);
         } catch (Throwable $e) {
-            UploadHelper::delete($path); // bersihkan file yatim, lalu lempar ulang
+            UploadHelper::delete($path); 
             throw $e;
         }
     }
@@ -51,7 +57,7 @@ class GalleryService
         }
 
         if ($newPath) {
-            UploadHelper::delete($oldPath); // hapus file lama hanya setelah DB berhasil
+            UploadHelper::delete($oldPath); 
         }
 
         return $gallery;

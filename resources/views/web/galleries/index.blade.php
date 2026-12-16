@@ -31,10 +31,6 @@
                     </figure>
                 @endforeach
             </div>
-
-            <div class="mt-10">
-                {{ $galleries->links() }}
-            </div>
         @endif
     </section>
 

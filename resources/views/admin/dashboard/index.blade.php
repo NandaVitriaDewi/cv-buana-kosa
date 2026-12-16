@@ -25,23 +25,15 @@
         </div>
     </section>
 
-    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
         <x-admin.stat-card label="Total Galeri" :value="$galleryCount" icon="photo" tone="primary" :href="route('admin.galleries.index')" />
         <x-admin.stat-card label="Total Layanan" :value="$sectorCount" icon="squares-2x2" tone="navy" :href="route('admin.sectors.index')" />
         <x-admin.stat-card label="Layanan Aktif" :value="$activeSectorCount" icon="check-circle" tone="green" hint="Tampil di website" :href="route('admin.sectors.index')" />
         <x-admin.stat-card label="Pesan Belum Dibaca" :value="$unreadInquiryCount" icon="envelope" tone="accent" :href="route('admin.inquiries.index')" />
     </div>
 
-    <h2 class="mb-4 mt-10 text-base font-bold text-navy">Aksi Cepat</h2>
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <x-admin.quick-link :href="route('admin.settings.index', 'home')" icon="home" title="Edit Beranda" description="Teks dan foto halaman utama" />
-        <x-admin.quick-link :href="route('admin.settings.index', 'about')" icon="information-circle" title="Edit Tentang Kami" description="Visi, misi, dan sejarah" />
-        <x-admin.quick-link :href="route('admin.sectors.create')" icon="plus" title="Tambah Layanan" description="Kartu baru di slider Beranda" />
-        <x-admin.quick-link :href="route('admin.galleries.create')" icon="photo" title="Tambah Galeri" description="Foto dokumentasi baru" />
-    </div>
-
     <div class="mt-10 grid items-stretch gap-6 lg:grid-cols-2">
-        <x-admin.panel title="Pesan Terbaru" :href="route('admin.inquiries.index')">
+        <x-admin.panel title="Pesan Terbaru">
             <ul class="-my-3 divide-y divide-gray-100">
                 @forelse ($recentInquiries as $inquiry)
                     <li>
@@ -67,6 +59,16 @@
                     <li class="py-8 text-center text-sm text-gray-500">Belum ada pesan masuk.</li>
                 @endforelse
             </ul>
+
+            @if ($inquiryTotal > $recentInquiries->count())
+                <x-slot name="footer">
+                    {{-- Tombol: putih biasanya, oranye pas hover --}}
+                    <x-ui.button :href="route('admin.inquiries.index')" variant="secondary" 
+                                 class="w-full hover:!bg-accent hover:!text-white hover:!border-accent hover:shadow-lg hover:-translate-y-0.5">
+                        Lihat Semua Pesan ({{ $inquiryTotal }})
+                    </x-ui.button>
+                </x-slot>
+            @endif
         </x-admin.panel>
 
         <x-admin.panel title="Aktivitas Terbaru">
@@ -76,7 +78,7 @@
                         <span class="mt-1.5 size-2.5 shrink-0 rounded-full {{ $log->action->dotClass() }}"></span>
 
                         <div class="min-w-0 flex-1">
-                            <p class="truncate text-sm text-navy">
+                            <p class="break-words text-sm leading-relaxed text-navy">
                                 <span class="font-semibold">{{ $log->headline }}</span>
                                 @unless ($log->action->isAuth())
                                     <span class="text-gray-600">· {{ $log->subject_display }}</span>
@@ -92,7 +94,9 @@
 
             @if ($activityTotal > $activities->count())
                 <x-slot name="footer">
-                    <x-ui.button :href="route('admin.activities.index')" variant="secondary" class="w-full">
+                    {{-- Tombol: putih biasanya, oranye pas hover --}}
+                    <x-ui.button :href="route('admin.activities.index')" variant="secondary" 
+                                 class="w-full hover:!bg-accent hover:!text-white hover:!border-accent hover:shadow-lg hover:-translate-y-0.5">
                         Lihat Semua Aktivitas ({{ $activityTotal }})
                     </x-ui.button>
                 </x-slot>

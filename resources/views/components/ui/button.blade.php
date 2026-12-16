@@ -24,6 +24,6 @@
     ]);
 @endphp
 
-<{{ $tag }} {{ $attributes->merge($tag === 'button' ? ['type' => 'submit', 'class' => $classes] : ['class' => $classes]) }}>
+<{{ $tag }} {{ $attributes->merge($tag === 'button' ? ['type' => $attributes->get('type', 'submit'), 'class' => $classes] : ['class' => $classes]) }}>
     {{ $slot }}
 </{{ $tag }}>
