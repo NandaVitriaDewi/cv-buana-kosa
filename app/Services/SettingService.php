@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Helpers\TextHelper;
 use App\Helpers\UploadHelper;
 use App\Models\Inquiry;
 use App\Models\Setting;
@@ -76,7 +77,7 @@ class SettingService
             'email' => $office['email'] ?? '',
             'hours' => $office['hours'] ?? '',
             'hours_note' => $office['hours_note'] ?? '',
-            'whatsapp' => $this->whatsappNumber($office['whatsapp'] ?? ''),
+            'whatsapp' => TextHelper::normalizeWhatsapp($office['whatsapp'] ?? ''),
         ];
     }
 
@@ -100,10 +101,7 @@ class SettingService
             'name' => $company['name'],
             'tagline' => $profile['tagline'] ?? '',
             'description' => $profile['description'] ?? '',
-            'badges' => array_values(array_filter([
-                $profile['badge_1'] ?? null,
-                $profile['badge_2'] ?? null,
-            ])),
+            'badges' => $this->footerBadges($profile),
             'navigation_title' => $navigation['title'] ?? 'Navigasi',
             'navigation' => $links,
             'office_title' => $office['title'] ?? 'Kantor',
@@ -112,12 +110,25 @@ class SettingService
             'email' => $company['email'],
             'hours' => $company['hours'],
             'hours_note' => $company['hours_note'],
-            'copyright' => str_replace(
-                ['{tahun}', '{nama}'],
-                [(string) now()->year, $company['name']],
-                $bottom['copyright'] ?? '© {tahun} {nama}'
-            ),
+            'copyright' => $this->footerCopyright($bottom, $company['name']),
         ];
+    }
+
+    private function footerBadges(array $profile): array
+    {
+        return array_values(array_filter([
+            $profile['badge_1'] ?? null,
+            $profile['badge_2'] ?? null,
+        ]));
+    }
+
+    private function footerCopyright(array $bottom, string $companyName): string
+    {
+        return str_replace(
+            ['{tahun}', '{nama}'],
+            [(string) now()->year, $companyName],
+            $bottom['copyright'] ?? '© {tahun} {nama}'
+        );
     }
 
     public function serviceDetail(string $serviceTitle): array
@@ -154,11 +165,6 @@ class SettingService
         return 'https://wa.me/'.$company['whatsapp'].'?text='.rawurlencode($message);
     }
 
-    private function whatsappNumber(string $number): string
-    {
-        return (string) preg_replace('/^0/', '62', (string) preg_replace('/\D/', '', $number));
-    }
-
     public function section(string $page, string $section): array
     {
         $stored = $this->all();
@@ -193,6 +199,11 @@ class SettingService
             ->map(fn (array $definition, string $field): array => [...$definition, 'name' => $field, 'value' => $values[$field]])
             ->values();
 
+        return $this->buildCards($fields);
+    }
+
+    private function buildCards(Collection $fields): array
+    {
         $cards = [];
 
         foreach ($this->runs($fields) as $run) {
@@ -273,7 +284,8 @@ class SettingService
         $fields = $this->fields($page, $section);
         $rows = Setting::where('key', 'like', $prefix.'%')->get();
 
-        $rows->each(fn (Setting $row) => $row->delete());
+        DB::transaction(fn () => $rows->each(fn (Setting $row) => $row->delete()));
+
         Cache::forget(self::CACHE_KEY);
 
         foreach ($rows as $row) {
@@ -298,7 +310,7 @@ class SettingService
         return $paths;
     }
 
-        private function saveSection(string $page, string $section, array $data, array $newPaths): void
+    private function saveSection(string $page, string $section, array $data, array $newPaths): void
     {
         $current = $this->section($page, $section);
 

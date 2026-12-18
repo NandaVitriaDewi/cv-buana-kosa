@@ -90,15 +90,6 @@ foreach ($missions as $index => [$title, $description]) {
 
 // ---------- Footer ----------
 
-$footerServices = ['Komputer & Piranti Lunak', 'Mesin & Furnitur Kantor', 'Telekomunikasi & Elektronik', 'Audio Visual & Fotografi', 'Listrik & Penerangan', 'Kesehatan, Lab & Umum'];
-
-$footerServiceFields = [
-    'title' => ['label' => 'Judul Kolom', 'type' => 'text', 'default' => 'Bidang Layanan', 'max' => 40],
-];
-foreach ($footerServices as $index => $service) {
-    $footerServiceFields['item_'.($index + 1)] = ['label' => 'Bidang '.($index + 1), 'type' => 'text', 'default' => $service, 'required' => false, 'group' => 'Daftar Bidang'];
-}
-
 $footerNavFields = [
     'title' => ['label' => 'Judul Kolom', 'type' => 'text', 'default' => 'Navigasi', 'max' => 40],
 ];
@@ -378,11 +369,6 @@ return [
                         'note' => ['label' => 'Catatan di Bawah Tombol', 'type' => 'textarea', 'default' => 'Data yang Anda sampaikan dilindungi kerahasiaannya dan hanya digunakan untuk keperluan kalkulasi penawaran.'],
                         'success_message' => ['label' => 'Pesan Setelah Formulir Terkirim', 'type' => 'textarea', 'default' => 'Terima kasih! Pesan Anda sudah kami terima dan akan segera kami tanggapi.'],
                         'wa_template' => ['label' => 'Isi Pesan WhatsApp', 'type' => 'textarea', 'max' => 1000, 'default' => "Halo {perusahaan}, saya {nama}.\n\nSubjek: {subjek}\nEmail: {email}\nTelepon: {telepon}\n\nRincian kebutuhan:\n{pesan}", 'group' => 'Lanjut ke WhatsApp', 'hint' => 'Pesan yang sudah terisi saat WhatsApp terbuka. Penanda yang diganti otomatis: {perusahaan}, {nama}, {email}, {telepon}, {subjek}, dan {pesan} (rincian kebutuhan, dipotong 500 karakter).'],
-                        'wa_title' => ['label' => 'Judul', 'type' => 'text', 'default' => 'Pesan Anda sudah kami terima', 'group' => 'Lanjut ke WhatsApp'],
-                        'wa_description' => ['label' => 'Keterangan', 'type' => 'textarea', 'default' => 'Supaya lebih cepat ditanggapi, kirim juga ringkasan pesan Anda lewat WhatsApp kami.', 'group' => 'Lanjut ke WhatsApp', 'hint' => 'Kotak ini muncul setelah formulir terkirim. Nomor tujuan WhatsApp diatur di menu Footer, tab Kantor Pusat.'],
-                        'wa_button' => ['label' => 'Teks Tombol WhatsApp', 'type' => 'text', 'default' => 'Kirim via WhatsApp', 'max' => 40, 'group' => 'Lanjut ke WhatsApp'],
-                        'wa_skip' => ['label' => 'Teks Tombol Tutup', 'type' => 'text', 'default' => 'Nanti saja', 'max' => 30, 'group' => 'Lanjut ke WhatsApp'],
-
                     ],
                 ],
                 'cta' => [

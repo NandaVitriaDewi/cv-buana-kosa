@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Helpers\TextHelper;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -18,14 +19,13 @@ class Inquiry extends Model
         return ['read_at' => 'datetime'];
     }
 
-    public function scopeUnread(Builder $query): void
+    public function scopeUnread(Builder $query): Builder
     {
-        $query->whereNull('read_at');
+        return $query->whereNull('read_at');
     }
 
     protected function whatsappNumber(): Attribute
     {
-        // Nomor lokal 08xx diubah ke format internasional 628xx untuk link wa.me
-        return Attribute::get(fn (): string => (string) preg_replace('/^0/', '62', (string) preg_replace('/\D/', '', $this->phone)));
+        return Attribute::get(fn (): string => TextHelper::normalizeWhatsapp($this->phone));
     }
 }

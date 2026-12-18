@@ -26,7 +26,6 @@ class GalleryService
         return Gallery::count();
     }
 
-
     public function all(): Collection
     {
         return Gallery::latest()->latest('id')->get();
@@ -39,7 +38,7 @@ class GalleryService
         try {
             return Gallery::create([...$data, 'image' => $path]);
         } catch (Throwable $e) {
-            UploadHelper::delete($path); 
+            UploadHelper::delete($path);
             throw $e;
         }
     }
@@ -57,7 +56,7 @@ class GalleryService
         }
 
         if ($newPath) {
-            UploadHelper::delete($oldPath); 
+            UploadHelper::delete($oldPath);
         }
 
         return $gallery;

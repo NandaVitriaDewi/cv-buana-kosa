@@ -21,6 +21,12 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        $this->registerViewComposers();
+        $this->registerAuthActivityLogs();
+    }
+
+    private function registerViewComposers(): void
+    {
         // Component tidak boleh query sendiri, jadi datanya dikirim dari sini lewat Service.
 
         // Angka lencana di sidebar admin (pesan belum dibaca)
@@ -38,12 +44,15 @@ class AppServiceProvider extends ServiceProvider
             $view->with('footer', app(SettingService::class)->footer());
         });
 
-        // Identitas dan kontak perusahaan untuk halaman publik ($company: name, address, phone, email, hours, hours_note, whatsapp)
+        // Identitas dan kontak perusahaan untuk halaman publik
         View::composer(['layouts.public', 'web.*'], function ($view): void {
             $view->with('company', app(SettingService::class)->company());
         });
+    }
 
-        // Riwayat masuk dan keluar admin (id pengguna dikirim langsung karena saat event Login belum terpasang di sesi)
+    private function registerAuthActivityLogs(): void
+    {
+        // Riwayat masuk dan keluar admin
         Event::listen(Login::class, fn (Login $event) => ActivityLog::record(
             ActivityAction::Login, $event->user, userId: $event->user->getAuthIdentifier(),
         ));

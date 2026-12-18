@@ -82,7 +82,7 @@ class ActivityLogTest extends TestCase
     public function test_dashboard_shows_ten_activities_and_a_link_to_all(): void
     {
         $this->withoutVite();
-        
+
         $user = User::factory()->create();
         $this->actingAs($user);
 

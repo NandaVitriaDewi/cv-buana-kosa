@@ -11,7 +11,7 @@ class Setting extends Model
     use LogsActivity;
 
     protected $fillable = ['key', 'value'];
-    
+
     public function activityLabel(): string
     {
         [$page, $section, $field] = array_pad(explode('.', $this->key, 3), 3, '');

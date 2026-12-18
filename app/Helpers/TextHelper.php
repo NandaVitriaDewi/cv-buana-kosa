@@ -25,4 +25,9 @@ class TextHelper
             default => 'Selamat malam',
         };
     }
+
+    public static function normalizeWhatsapp(?string $number): string
+    {
+        return (string) preg_replace('/^0/', '62', (string) preg_replace('/\D/', '', (string) $number));
+    }
 }

@@ -2,18 +2,17 @@
     <x-admin.page-header title="Detail Pesan" />
 
     <div class="grid items-stretch gap-6 lg:grid-cols-3">
-        
         {{-- KOLOM KIRI (2/3): Pesan --}}
         <div class="lg:col-span-2">
-            <x-admin.form-card title="Pesan" icon="envelope" class="h-full">
+            <x-admin.form-card title="Pesan" icon="envelope" class="h-full min-h-0 space-y-4">
                 <div>
                     <p class="text-xs font-semibold uppercase text-gray-500">Sektor / Subjek Kebutuhan</p>
-                    <h2 class="mt-1 text-2xl font-bold text-navy">{{ $inquiry->subject }}</h2>
+                    <h2 class="mt-1 text-xl font-bold text-navy">{{ $inquiry->subject }}</h2>
                 </div>
 
-                <div>
+                <div class="min-h-0">
                     <p class="text-xs font-semibold uppercase text-gray-500">Rincian Kebutuhan &amp; Spesifikasi</p>
-                    <div class="mt-2 whitespace-pre-line rounded-xl bg-gray-50 p-5 text-base leading-relaxed text-gray-800">
+                    <div class="mt-1.5 whitespace-pre-line rounded-xl bg-gray-50 p-4 text-sm leading-relaxed text-gray-800">
                         {{ $inquiry->message }}
                     </div>
                 </div>
@@ -22,7 +21,7 @@
 
         {{-- KOLOM KANAN (1/3): Pengirim --}}
         <div class="lg:col-span-1">
-            <x-admin.form-card title="Pengirim" icon="information-circle" class="h-full">
+            <x-admin.form-card title="Pengirim" icon="information-circle" class="h-full space-y-4">
                 <div class="flex items-center gap-4">
                     <span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-navy text-lg font-bold text-white">
                         {{ mb_strtoupper(mb_substr($inquiry->name, 0, 1)) }}
@@ -30,7 +29,7 @@
                     <p class="min-w-0 font-semibold text-navy">{{ $inquiry->name }}</p>
                 </div>
 
-                <ul class="space-y-4 text-sm">
+                <ul class="space-y-3 text-sm">
                     <li class="flex items-start gap-3">
                         <x-ui.icon name="envelope" class="size-5 shrink-0 text-gray-400" />
                         <a href="mailto:{{ $inquiry->email }}" class="break-all text-primary hover:underline">{{ $inquiry->email }}</a>
@@ -51,9 +50,8 @@
         </div>
     </div>
 
-    {{-- Tombol Aksi di Bawah Grid --}}
+    {{-- Tombol Aksi Terpisah di Bawah Grid --}}
     <div class="mt-6 flex flex-wrap items-center gap-3">
-        {{-- TOMBOL KEMBALI DI KIRI --}}
         <x-ui.button :href="route('admin.inquiries.index')" variant="secondary">
             Kembali
         </x-ui.button>
@@ -61,7 +59,7 @@
         <x-ui.button variant="accent" :href="'https://wa.me/'.$inquiry->whatsapp_number" target="_blank" rel="noopener">
             Balas via WhatsApp
         </x-ui.button>
-        
+
         <x-ui.confirm-delete
             :action="route('admin.inquiries.destroy', $inquiry)"
             title="Hapus pesan ini?"

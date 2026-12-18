@@ -21,10 +21,7 @@
         </div>
 
         <!-- Remember Me -->
-        <div class="flex items-center">
-            <input id="remember_me" type="checkbox" name="remember" class="rounded border-white/50 bg-white/20 text-accent focus:ring-accent">
-            <label for="remember_me" class="ms-2 text-sm text-white drop-shadow">Ingat saya</label>
-        </div>
+        <x-ui.checkbox name="remember" label="Ingat saya" :dark="true" />
 
         <!-- Tombol Masuk -->
         <button type="submit" class="w-full inline-flex items-center justify-center gap-2 font-semibold transition-all duration-200 rounded-lg px-4 py-2.5 text-sm bg-accent text-white shadow-md hover:bg-accent/90 hover:shadow-lg hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
