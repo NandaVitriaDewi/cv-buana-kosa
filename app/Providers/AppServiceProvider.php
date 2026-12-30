@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Enums\ActivityAction;
 use App\Models\ActivityLog;
 use App\Services\InquiryService;
+use App\Services\SeoService;
 use App\Services\SettingService;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
@@ -47,6 +48,17 @@ class AppServiceProvider extends ServiceProvider
         // Identitas dan kontak perusahaan untuk halaman publik
         View::composer(['layouts.public', 'web.*'], function ($view): void {
             $view->with('company', app(SettingService::class)->company());
+        });
+
+        // Metadata SEO dan data terstruktur untuk halaman publik
+        View::composer('layouts.public', function ($view): void {
+            $route = request()->route();
+            $seo = app(SeoService::class);
+
+            $view->with([
+                'seo' => $seo->forRoute($route?->getName() ?? 'home', $route?->parameters() ?? []),
+                'seoSchema' => $seo->organizationSchema(),
+            ]);
         });
     }
 
