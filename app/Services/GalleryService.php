@@ -31,6 +31,11 @@ class GalleryService
         return Gallery::latest()->latest('id')->get();
     }
 
+    public function paginatePublic(int $perPage = 12): LengthAwarePaginator
+    {
+        return Gallery::latest()->latest('id')->paginate($perPage);
+    }
+
     public function store(array $data, UploadedFile $image): Gallery
     {
         $path = UploadHelper::store($image, 'galleries');

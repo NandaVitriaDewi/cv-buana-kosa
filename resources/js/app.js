@@ -144,4 +144,13 @@ Alpine.data('siteHeader', () => ({
     },
 }));
 
+
+Alpine.data('passwordField', () => ({
+    visible: false,
+
+    toggle() {
+        this.visible = ! this.visible;
+    },
+}));
+
 Alpine.start();

@@ -22,7 +22,11 @@ class InquiryController extends Controller
 
     public function show(Inquiry $inquiry): View
     {
-        $this->inquiryService->markAsRead($inquiry);
+        try {
+            $this->inquiryService->markAsRead($inquiry);
+        } catch (Throwable $e) {
+            report($e);
+        }
 
         return view('admin.inquiries.show', ['inquiry' => $inquiry]);
     }

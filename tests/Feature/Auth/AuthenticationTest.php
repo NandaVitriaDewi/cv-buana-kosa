@@ -17,6 +17,16 @@ class AuthenticationTest extends TestCase
         $response->assertStatus(200);
     }
 
+    public function test_login_screen_has_a_show_password_toggle(): void
+    {
+        $this->withoutVite();
+
+        $this->get('/login')
+            ->assertOk()
+            ->assertSee('passwordField', false)
+            ->assertSee('Tampilkan password');
+    }
+
     public function test_users_can_authenticate_using_the_login_screen(): void
     {
         $user = User::factory()->create();
